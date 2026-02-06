@@ -1,0 +1,77 @@
+<!-- templates/result.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Verification Results</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 40px auto; }
+    .box { border: 1px solid #ddd; padding: 22px; border-radius: 14px; }
+    .top { display:flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .title { margin: 0; }
+    .btn {
+      display:inline-block; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid #222; text-decoration:none; color:#111; font-weight: 600;
+    }
+    .btn:hover { opacity: .85; }
+    .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .card { border:1px solid #eee; border-radius: 12px; padding: 14px; background: #fafafa; }
+    .label { color:#666; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .num { font-size: 26px; font-weight: 800; margin-top: 6px; }
+    .muted { color:#666; font-size: 13px; margin-top: 14px; line-height: 1.4; }
+    .footer { margin-top: 18px; }
+    .link { color:#111; text-decoration: underline; }
+    @media (max-width: 720px){
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <div class="top">
+      <h2 class="title">Verification Results</h2>
+      <a class="btn" href="{% url 'download' output_filename %}">Download CSV</a>
+    </div>
+
+    <!-- TOTALS (what you asked for: total valid invalid) -->
+    <div class="grid">
+      <div class="card">
+        <div class="label">Total</div>
+        <div class="num">{{ totals.Total }}</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Valid</div>
+        <div class="num">{{ totals.Valid }}</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Invalid</div>
+        <div class="num">{{ totals.Invalid }}</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Unknown</div>
+        <div class="num">{{ totals.Unknown }}</div>
+      </div>
+    </div>
+
+    <div class="muted">
+      <b>What these mean:</b><br>
+      <b>Valid</b> = syntax OK + domain has MX records (domain can receive email).<br>
+      <b>Invalid</b> = bad format, no MX, or ISP-specific heuristic failure (e.g., Gmail rules).<br>
+      <b>Unknown</b> = DNS lookup failed (often network/firewall/VPN blocks DNS).<br>
+      <br>
+      Note: For Gmail/Outlook, mailbox existence cannot be confirmed without sending an email.
+      We use heuristics similar to online verifiers.
+    </div>
+
+    <div class="footer">
+      <a class="link" href="{% url 'home' %}">Verify another file</a>
+      <span style="color:#bbb;"> • </span>
+      <span class="muted">Output file: <b>{{ output_filename }}</b></span>
+    </div>
+  </div>
+</body>
+</html>
